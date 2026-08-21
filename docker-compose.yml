@@ -1,0 +1,30 @@
+services:
+  nginx:
+    logging:
+      driver: local
+      options:
+        max-size: "1g"
+        max-file: "3"
+    restart: "always"
+    image: "nginx:alpine"
+    read_only: true
+    privileged: false
+    user: "nginx:nginx"
+    volumes:
+      - "./test:/usr/share/nginx/html:ro"
+      - type: tmpfs
+        tmpfs:
+          size: 100M
+          mode: 0777
+        # nginx requires that
+        target: /var/run
+      - type: tmpfs
+        tmpfs:
+          size: 100M
+          mode: 0777
+        # nginx requires that
+        target: /var/cache/nginx
+    cap_drop:
+      - ALL
+    ports:
+      - "8001:80"

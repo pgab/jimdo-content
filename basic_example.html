@@ -1,0 +1,34 @@
+<div id="fetched_content">
+</div>
+<script>
+let blogURL = "https://example.com/blog";
+let entries = 3;
+let withCategory = false;
+fetch(blogURL).then(res => res.text().then(txt => {
+
+    let parser = new DOMParser();
+    let doc = parser.parseFromString(txt, 'text/html');
+
+    let content = doc.getElementById("content_area");
+
+    if ( content === null ) return;
+
+    let posts = content.querySelectorAll("div#cc-matrix-");
+    let loadmore = content.querySelectorAll("#load-more-blog-posts-content");
+
+    if ( loadmore.length > 0 ) loadmore[0].remove();
+    
+    if ( withCategory ) { 
+        posts.item(0).remove();
+    } else {
+        entries = entries - 1;
+    }
+    for(let i=(posts.length-1); i>entries; i--)
+    {
+        posts.item(i).remove();
+    }
+    
+    document.getElementById("fetched_content").innerHTML = content.innerHTML;
+
+}));
+</script>
